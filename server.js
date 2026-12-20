@@ -21,6 +21,19 @@ app.post('/api/process', (req, res) => {
   });
 });
 
+app.post('/api/generate-steps', (req, res) => {
+  const { stepsCount = 9 } = req.body || {};
+  const count = Math.max(1, Math.min(Number(stepsCount) || 9, 20));
+
+  const steps = Array.from({ length: count }, (_, i) => ({
+    step: i + 1,
+    imageUrl: '',
+    note: `المرحلة ${i + 1} جاهزة من السيرفر`
+  }));
+
+  res.json({ ok: true, steps });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
